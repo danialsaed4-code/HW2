@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "human-triggerbot",
+  "version": "${version}",
+  "name": "Human Critical TriggerBot",
+  "description": "Critical-only trigger bot with human behavior simulation.",
+  "authors": ["Cipher"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/human-triggerbot/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.cipher.triggerbot.TriggerBotMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
