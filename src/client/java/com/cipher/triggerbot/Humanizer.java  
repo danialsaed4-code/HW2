@@ -1,0 +1,25 @@
+package com.cipher.triggerbot;
+
+import java.util.Random;
+
+public class Humanizer {
+    private final Random random = new Random();
+    private int baseDelayMin = 180;
+    private int baseDelayMax = 350;
+    private float missChance = 0.03f;
+
+    public int getNextDelayTicks() {
+        if (random.nextFloat() < missChance) {
+            return (int)(getGaussianMs() / 50f) + random.nextInt(5);
+        }
+        float ms = getGaussianMs();
+        return Math.max(1, Math.round(ms / 50f));
+    }
+
+    private float getGaussianMs() {
+        double mean = (baseDelayMin + baseDelayMax) / 2.0;
+        double stdDev = (baseDelayMax - baseDelayMin) / 6.0;
+        double val = random.nextGaussian() * stdDev + mean;
+        return (float) Math.clamp(val, baseDelayMin, baseDelayMax * 1.5);
+    }
+}
